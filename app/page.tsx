@@ -95,8 +95,8 @@ export default function Dashboard() {
 
       {/* Provider Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {providers.map((provider) => (
-          <ProviderCard key={provider.name} provider={provider} />
+        {providers.map((provider, index) => (
+          <ProviderCard key={`${provider.name}-${index}`} provider={provider} />
         ))}
       </div>
     </div>
@@ -139,15 +139,15 @@ function ProviderCard({ provider }: { provider: ProviderStatus }) {
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-gray-400">Requests</span>
-          <span className="font-medium">{provider.requests.toLocaleString()}</span>
+          <span className="font-medium">{(provider.requests || 0).toLocaleString()}</span>
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-gray-400">Latency</span>
-          <span className="font-medium">{provider.latency}ms</span>
+          <span className="font-medium">{provider.latency || 0}ms</span>
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-gray-400">Cost</span>
-          <span className="font-medium">${provider.cost.toFixed(2)}</span>
+          <span className="font-medium">${(provider.cost || 0).toFixed(2)}</span>
         </div>
       </div>
     </div>
